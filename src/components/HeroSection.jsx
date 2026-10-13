@@ -1,158 +1,80 @@
-import React from "react";
 import { motion } from "framer-motion";
-import { TypeAnimation } from "react-type-animation";
-import {
-  FaGithub,
-  FaInstagram,
-  FaLinkedin,
-  FaArrowRight,
-} from "react-icons/fa";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { FaGithub, FaInstagram } from "react-icons/fa";
+import { lazy, Suspense } from "react";
+import PortraitImage from "../assets/images/Hero.jpeg";
 
-import HomeImage from "../assets/images/Hero.jpeg";
+const HeroScene = lazy(() => import("./HeroScene"));
 
-const HeroSection = () => {
-  return (
-    <section
-      id="home"
-      className="min-h-screen flex items-center bg-gradient-to-br from-blue-50 via-white to-indigo-100 pt-24 overflow-hidden"
-    >
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 w-full">
-
-        <div className="grid lg:grid-cols-2 gap-14 items-center">
-
-          {/* LEFT */}
-
-          <motion.div
-            initial={{ opacity: 0, x: -80 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: .8 }}
-          >
-
-            <p className="text-blue-400 font-semibold text-lg mb-3">
-              👋 Hello, I'm
-            </p>
-
-            <h1 className="text-5xl lg:text-7xl font-extrabold leading-tight text-gray-900">
-              
-             
-              <span className="text-blue-600">
-                Thirumalarao
-              </span>
-            </h1>
-
-            <div className="mt-6 text-3xl font-semibold text-gray-700 h-12">
-
-              <TypeAnimation
-                sequence={[
-                  "Frontend Developer",
-                  2000,
-                  "React Developer",
-                  2000,
-                  "UI/UX Designer",
-                  2000,
-                  "JavaScript",
-                  2000,
-                ]}
-                speed={40}
-                repeat={Infinity}
-              />
-
-            </div>
-
-            <p className="mt-8 text-lg text-gray-600 leading-8 max-w-xl">
-
-              Passionate React Developer creating responsive,
-              scalable and modern web applications with
-              beautiful UI and seamless user experience.
-
-            </p>
-
-            {/* BUTTONS */}
-
-            <div className="flex flex-wrap gap-5 mt-10">
-
-              <a
-                href="/Thiru-resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-8 py-4 rounded-full bg-blue-600 text-white font-semibold hover:bg-blue-700 transition shadow-xl"
-              >
-                Download Resume
-              </a>
-
-              <a
-                href="#contact"
-                className="px-8 py-4 rounded-full border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition flex items-center gap-2"
-              >
-                Contact Me
-                <FaArrowRight />
-              </a>
-
-            </div>
-
-            {/* SOCIAL */}
-
-            <div className="flex gap-6 mt-10">
-
-              <a
-                href="https://github.com/Thirumalarao99"
-                target="_blank"
-                rel="noreferrer"
-                className="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center hover:bg-blue-600 hover:text-white transition"
-              >
-                <FaGithub size={22} />
-              </a>
-
-              <a
-                href="https://www.linkedin.com/"
-                target="_blank"
-                rel="noreferrer"
-                className="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center hover:bg-blue-600 hover:text-white transition"
-              >
-                <FaLinkedin size={22} />
-              </a>
-
-              <a
-                href="https://instagram.com/thiru.goud30"
-                target="_blank"
-                rel="noreferrer"
-                className="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center hover:bg-blue-600 hover:text-white transition"
-              >
-                <FaInstagram size={22} />
-              </a>
-
-            </div>
-
-          </motion.div>
-
-          {/* RIGHT */}
-
-          <motion.div
-            initial={{ opacity: 0, x: 80 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: .8 }}
-            className="relative flex justify-center"
-          >
-
-            {/* Background Circle */}
-
-            <div className="absolute w-[420px] h-[420px] rounded-full bg-blue-100 blur-3xl"></div>
-
-            {/* Image */}
-
-            <img
-              src={HomeImage}
-              alt="Thirumalarao"
-              className="relative z-10 w-[350px] lg:w-[340px] h-[370px] lg:h-[500px] rounded-2xl border-8 border-white shadow-2xl hover:scale-105 transition duration-500"
-            />
-
-          </motion.div>
-
+const HeroSection = () => (
+  <section className="hero-section" id="home">
+    <div className="hero-atmosphere" aria-hidden="true" />
+    <div className="hero-layout section-wrap">
+      <motion.div
+        className="hero-copy"
+        initial={{ opacity: 0, y: 22 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.72, ease: [0.2, 0.75, 0.25, 1] }}
+      >
+        <div className="availability-badge"><span /> AVAILABLE FOR OPPORTUNITIES</div>
+        <p className="hero-intro">HI, I’M <span>UPPALA</span></p>
+        <h1>Thirumala<span>rao</span><i>.</i></h1>
+        <p className="hero-title">
+          Frontend developer<br />
+          <span>&amp; creative problem solver.</span>
+        </p>
+        <p className="hero-description">
+          I build thoughtful digital experiences with React and modern web
+          technologies—turning ideas into fast, responsive interfaces people
+          enjoy using.
+        </p>
+        <div className="hero-actions">
+          <a className="button button-primary" href="#projects">Explore my work <ArrowRight size={16} /></a>
+          <a className="button button-glass" href="#contact">Let’s connect <ArrowUpRight size={15} /></a>
+          <a className="hero-resume-link" href="/Thiru-resume.pdf" target="_blank" rel="noopener noreferrer"><ArrowDown size={14} /> Resume</a>
         </div>
+        <div className="hero-socials" aria-label="Social profiles">
+          <span>ELSEWHERE</span>
+          <a href="https://github.com/Thirumalarao99" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><FaGithub /></a>
+          <a href="https://instagram.com/thiru.goud30" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FaInstagram /></a>
+        </div>
+      </motion.div>
 
-      </div>
-    </section>
-  );
-};
+      <motion.div
+        className="hero-visual"
+        initial={{ opacity: 0, scale: 0.91, y: 10 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.9, delay: 0.12, ease: [0.2, 0.75, 0.25, 1] }}
+      >
+        <div className="hero-visual-glow" />
+        <div className="hero-ring hero-ring-one" />
+        <div className="hero-ring hero-ring-two" />
+        <div className="hero-scene-frame">
+          <Suspense fallback={<div className="scene-fallback" aria-hidden="true" />}>
+            <HeroScene />
+          </Suspense>
+        </div>
+        <div className="hero-portrait-card">
+          <img
+            className="hero-portrait-image"
+            src={PortraitImage}
+            alt="Portrait of Thirumalarao"
+            loading="eager"
+          />
+          {/* <div className="hero-portrait-top">
+            <span className="hero-portrait-status"><i /> AVAILABLE</span>
+            <span className="hero-portrait-index">01 / DEVELOPER</span>
+          </div> */}
+          <div className="hero-portrait-caption">
+            <span>UPPALA THIRUMALARAO</span>
+            <strong>Frontend Developer</strong>
+          </div>
+          <span className="hero-portrait-shine" aria-hidden="true" />
+        </div>
+      </motion.div>
+    </div>
+    <a className="hero-scroll" href="#about"><span /> SCROLL TO EXPLORE <ArrowDown size={12} /></a>
+  </section>
+);
 
 export default HeroSection;

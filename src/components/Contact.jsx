@@ -1,250 +1,104 @@
-import React, { useState } from "react";
-import {
-  FaEnvelope,
-  FaPhoneAlt,
-  FaMapMarkerAlt,
-  FaGithub,
-  FaInstagram,
-  FaLinkedin,
-  FaPaperPlane,
-} from "react-icons/fa";
+import { useState } from "react";
+import { ArrowUpRight, Mail, MapPin, Send } from "lucide-react";
+import { FaGithub, FaInstagram } from "react-icons/fa";
+
+const initialForm = { name: "", email: "", subject: "", message: "" };
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-
+  const [formData, setFormData] = useState(initialForm);
   const [status, setStatus] = useState("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const handleChange = (e) => {
-    setFormData((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }));
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setFormData((previous) => ({ ...previous, [name]: value }));
+    if (status === "error") setStatus("idle");
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
     setStatus("loading");
+    setErrorMessage("");
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: "7eba4c6a-8780-453b-bfce-4f30aa6ee985",
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
+          ...formData,
         }),
       });
-
       const result = await response.json();
 
-      if (result.success) {
-        setStatus("success");
-        setFormData({
-          name: "",
-          email: "",
-          message: "",
-        });
-      } else {
+      if (!response.ok || !result.success) {
         setStatus("error");
+        setErrorMessage(result.message || "Message could not be sent. Please try again or email me directly.");
+        return;
       }
+
+      setStatus("success");
+      setFormData(initialForm);
     } catch {
       setStatus("error");
+      setErrorMessage("Could not connect to the message service. Please try again or email me directly.");
     }
   };
 
   return (
-    <section
-      id="contact"
-      className="py-24 bg-gradient-to-b from-slate-50 to-blue-50"
-    >
-      <div className="max-w-7xl mx-auto px-6">
-
-        {/* Heading */}
-
-        <div className="text-center mb-16">
-
-          <p className="uppercase tracking-[4px] text-blue-600 font-semibold">
-            Contact
-          </p>
-
-          <h2 className="text-5xl font-bold mt-3">
-            Let's Work Together
-          </h2>
-
-          <p className="text-gray-500 mt-5 max-w-2xl mx-auto">
-            Have a project in mind or want to discuss an opportunity?
-            Feel free to send me a message.
-          </p>
-
-        </div>
-
-        <div className="grid lg:grid-cols-2 gap-10">
-
-          {/* Left Side */}
-
-          <div className="space-y-6">
-
-            <div className="bg-white rounded-2xl shadow-lg p-6 flex items-center gap-5">
-
-              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-2xl">
-                <FaEnvelope />
-              </div>
-
-              <div>
-                <h3 className="font-bold text-xl">
-                  Email
-                </h3>
-
-                <p className="text-gray-500">
-                  uppalathirumala8977@gmail.com
-                </p>
-              </div>
-
+    <section className="contact-section section-pad" id="contact">
+      <div className="section-wrap">
+        <div className="contact-panel">
+          <div className="contact-copy">
+            <span className="section-kicker"><i /> HAVE A PROJECT IN MIND?</span>
+            <h2>Let’s build<br /><span>something useful.</span></h2>
+            <p>
+              Have an idea, an opportunity, or just want to connect? Send me a
+              note and I’ll get back to you.
+            </p>
+            <a className="contact-email" href="mailto:uppalathirumala8977@gmail.com">
+              <span><Mail size={17} /></span>
+              <span><small>EMAIL ME DIRECTLY</small>uppalathirumala8977@gmail.com</span>
+              <ArrowUpRight size={15} />
+            </a>
+            <div className="contact-location"><MapPin size={14} /> Andhra Pradesh, India</div>
+            <div className="contact-socials" aria-label="Social profiles">
+              <a href="https://github.com/Thirumalarao99" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><FaGithub /></a>
+              <a href="https://instagram.com/thiru.goud30" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FaInstagram /></a>
             </div>
-
-            <div className="bg-white rounded-2xl shadow-lg p-6 flex items-center gap-5">
-
-              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-2xl">
-                <FaPhoneAlt />
-              </div>
-
-              <div>
-                <h3 className="font-bold text-xl">
-                  Phone
-                </h3>
-
-                <p className="text-gray-500">
-                  +91 XXXXX XXXXX
-                </p>
-              </div>
-
-            </div>
-
-            <div className="bg-white rounded-2xl shadow-lg p-6 flex items-center gap-5">
-
-              <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center text-red-500 text-2xl">
-                <FaMapMarkerAlt />
-              </div>
-
-              <div>
-                <h3 className="font-bold text-xl">
-                  Location
-                </h3>
-
-                <p className="text-gray-500">
-                  Andhra Pradesh, India
-                </p>
-              </div>
-
-            </div>
-
-            {/* Social */}
-
-            <div className="flex gap-5 pt-6">
-
-              <a
-                href="https://github.com/Thirumalarao99"
-                target="_blank"
-                rel="noreferrer"
-                className="w-14 h-14 bg-white rounded-full shadow-lg flex justify-center items-center hover:bg-blue-600 hover:text-white transition"
-              >
-                <FaGithub size={22} />
-              </a>
-
-              <a
-                href="#"
-                className="w-14 h-14 bg-white rounded-full shadow-lg flex justify-center items-center hover:bg-blue-600 hover:text-white transition"
-              >
-                <FaLinkedin size={22} />
-              </a>
-
-              <a
-                href="https://instagram.com/thiru.goud30"
-                target="_blank"
-                rel="noreferrer"
-                className="w-14 h-14 bg-white rounded-full shadow-lg flex justify-center items-center hover:bg-pink-500 hover:text-white transition"
-              >
-                <FaInstagram size={22} />
-              </a>
-
-            </div>
-
           </div>
 
-          {/* Right Side */}
-
-          <div className="bg-white rounded-3xl shadow-2xl p-8">
-
-            <form onSubmit={handleSubmit} className="space-y-6">
-
-              <input
-                type="text"
-                name="name"
-                placeholder="Your Name"
-                required
-                value={formData.name}
-                onChange={handleChange}
-                className="w-full border rounded-xl p-4 outline-none focus:ring-2 focus:ring-blue-600"
-              />
-
-              <input
-                type="email"
-                name="email"
-                placeholder="Email Address"
-                required
-                value={formData.email}
-                onChange={handleChange}
-                className="w-full border rounded-xl p-4 outline-none focus:ring-2 focus:ring-blue-600"
-              />
-
-              <textarea
-                rows="6"
-                name="message"
-                placeholder="Write your message..."
-                required
-                value={formData.message}
-                onChange={handleChange}
-                className="w-full border rounded-xl p-4 outline-none focus:ring-2 focus:ring-blue-600"
-              />
-
-              <button
-                disabled={status === "loading"}
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-semibold flex items-center justify-center gap-3 transition"
-              >
-                <FaPaperPlane />
-
-                {status === "loading"
-                  ? "Sending..."
-                  : "Send Message"}
-              </button>
-
-              {status === "success" && (
-                <p className="text-green-600 text-center font-semibold">
-                  ✅ Message Sent Successfully!
-                </p>
-              )}
-
-              {status === "error" && (
-                <p className="text-red-600 text-center font-semibold">
-                  ❌ Something went wrong.
-                </p>
-              )}
-
-            </form>
-
-          </div>
-
+          <form className="contact-form" onSubmit={handleSubmit}>
+            <div className="contact-form-heading"><span>01 / CONTACT</span><h3>Tell me what you’re thinking.</h3></div>
+            <div className="form-row">
+              <div className="form-field">
+                <label htmlFor="contact-name">Your name</label>
+                <input id="contact-name" name="name" autoComplete="name" required maxLength={100} placeholder="Jane Smith" value={formData.name} onChange={handleChange} />
+              </div>
+              <div className="form-field">
+                <label htmlFor="contact-email">Email address</label>
+                <input id="contact-email" name="email" type="email" autoComplete="email" required maxLength={254} placeholder="jane@example.com" value={formData.email} onChange={handleChange} />
+              </div>
+            </div>
+            <div className="form-field">
+              <label htmlFor="contact-subject">Subject</label>
+              <input id="contact-subject" name="subject" required maxLength={160} placeholder="What would you like to discuss?" value={formData.subject} onChange={handleChange} />
+            </div>
+            <div className="form-field">
+              <label htmlFor="contact-message">Message</label>
+              <textarea id="contact-message" name="message" rows="4" required maxLength={3000} placeholder="A little context goes a long way..." value={formData.message} onChange={handleChange} />
+            </div>
+            <button className="button button-primary contact-submit" type="submit" disabled={status === "loading"}>
+              {status === "loading" ? "Sending..." : "Send message"}
+              <Send size={15} />
+            </button>
+            <p className={`form-message${status === "success" ? " is-success" : ""}${status === "error" ? " is-error" : ""}`} aria-live="polite" role={status === "error" ? "alert" : "status"}>
+              {status === "success" && "Thanks for reaching out — your message was sent."}
+              {status === "error" && errorMessage}
+            </p>
+          </form>
+          <div className="contact-decoration" aria-hidden="true"><i /><i /><i /></div>
         </div>
-
       </div>
     </section>
   );

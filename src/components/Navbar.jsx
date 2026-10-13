@@ -1,108 +1,79 @@
-import React, { useState, useEffect } from "react";
-import { FaBars, FaTimes } from "react-icons/fa";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+
+const navLinks = [
+  { name: "Home", href: "#home" },
+  { name: "About", href: "#about" },
+  { name: "Skills", href: "#skills" },
+  { name: "Projects", href: "#projects" },
+  { name: "Experience", href: "#experience" },
+  { name: "Contact", href: "#contact" },
+];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [progress, setProgress] = useState(0);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
+    let frame = 0;
+    const updateScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        setProgress(scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0);
+        setScrolled(window.scrollY > 24);
+      });
     };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+    updateScroll();
+    window.addEventListener("scroll", updateScroll, { passive: true });
+    window.addEventListener("resize", updateScroll);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", updateScroll);
+      window.removeEventListener("resize", updateScroll);
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, []);
 
-  const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "About", href: "#about" },
-    { name: "Skills", href: "#skills" },
-    { name: "Projects", href: "#projects" },
-    { name: "Resume", href: "#resume" },
-    { name: "Contact", href: "#contact" },
-  ];
+  const closeMenu = () => setIsOpen(false);
 
   return (
-    <header
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-white/90 backdrop-blur-lg shadow-md"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo */}
-          <a
-            href="#home"
-            className="text-3xl font-extrabold tracking-wide text-blue-600"
-          >
-            Thiru<span className="text-gray-900"></span>
+    <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
+      <div className="scroll-progress" style={{ transform: `scaleX(${progress / 100})` }} />
+      <div className="nav-inner">
+        <a className="nav-brand" href="#home" onClick={closeMenu} aria-label="Thirumalarao, home">
+          <span className="brand-symbol">T<span>.</span></span>
+          <span className="brand-wordmark">THIRUMALARAO<span> / DEV</span></span>
+        </a>
+
+        <nav className={`nav-links${isOpen ? " is-open" : ""}`} id="main-navigation" aria-label="Main navigation">
+          {navLinks.map((item) => (
+            <a href={item.href} key={item.name} onClick={closeMenu}>{item.name}</a>
+          ))}
+        </nav>
+
+        <div className="nav-actions">
+          <a className="nav-resume" href="/Thiru-resume.pdf" target="_blank" rel="noopener noreferrer">
+            Resume <ArrowUpRight size={13} />
           </a>
-
-          {/* Desktop Menu */}
-          <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                className="relative text-gray-700 font-medium hover:text-blue-600 transition duration-300 group"
-              >
-                {item.name}
-
-                <span className="absolute left-0 -bottom-1 h-0.5 w-0 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
-              </a>
-            ))}
-
-            <a
-              href="/Thiru-resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-blue-600 text-white px-6 py-2.5 rounded-full hover:bg-blue-700 transition duration-300 shadow-lg"
-            >
-              Resume
-            </a>
-          </nav>
-
-          {/* Mobile Button */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-3xl text-gray-800"
-          >
-            {isOpen ? <FaTimes /> : <FaBars />}
-          </button>
+          <a className="nav-contact" href="#contact" onClick={closeMenu}>Let’s talk <ArrowUpRight size={13} /></a>
         </div>
 
-        {/* Mobile Menu */}
-        <div
-          className={`md:hidden overflow-hidden transition-all duration-500 ${
-            isOpen ? "max-h-[500px]" : "max-h-0"
-          }`}
+        <button
+          className="nav-toggle"
+          type="button"
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isOpen}
+          aria-controls="main-navigation"
+          onClick={() => setIsOpen((open) => !open)}
         >
-          <div className="bg-white rounded-xl shadow-lg mt-3 p-5 flex flex-col gap-5">
-            {navLinks.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                onClick={() => setIsOpen(false)}
-                className="text-gray-700 font-medium hover:text-blue-600 transition"
-              >
-                {item.name}
-              </a>
-            ))}
-
-            <a
-              href="/Thiru-resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-blue-600 text-white text-center py-3 rounded-full hover:bg-blue-700 transition"
-            >
-              Download Resume
-            </a>
-          </div>
-        </div>
+          {isOpen ? <X size={19} /> : <Menu size={19} />}
+        </button>
       </div>
     </header>
   );

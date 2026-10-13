@@ -1,150 +1,129 @@
-import React from "react";
-import {
-  FaReact,
-  FaLaptopCode,
-  FaLayerGroup,
-  FaArrowRight,
-  FaGithub,
-} from "react-icons/fa";
+import { motion } from "framer-motion";
+import { ArrowRight, ArrowUpRight, BarChart3, Heart, LayoutDashboard, Waypoints } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
 
 const projects = [
   {
-    icon: <FaReact />,
+    number: "01",
+    title: "InnovatePERT",
+    kind: "PROJECT PLANNING",
+    icon: <Waypoints />,
+    description:
+      "Project planning and scheduling with PERT methodology, including expected duration, variance, completion probability, risk analysis, and cost crashing.",
+    details: ["Expected duration", "Risk analysis", "Cost crashing"],
+    art: "pert-art",
+    visual: "PERT PLANNING",
+  },
+  {
+    number: "02",
+    title: "Indu Ayush",
+    kind: "FAMILY PLATFORM",
+    icon: <Heart />,
+    description:
+      "A family-focused digital platform. Project screenshots and verified feature details can be added when supplied.",
+    details: ["Family-focused", "Digital platform"],
+    art: "indu-art",
+    visual: "INDU AYUSH",
+  },
+  {
+    number: "03",
     title: "Student Management System",
+    kind: "WEB APPLICATION",
+    icon: <LayoutDashboard />,
     description:
       "A React CRUD application for managing student records with a responsive user interface and REST API integration.",
-    tech: ["React", "JavaScript", "REST API"],
-    github: "https://github.com/Thirumalarao99",
-  },
-  {
-    icon: <FaLaptopCode />,
-    title: "Portfolio Website",
-    description:
-      "A modern responsive portfolio built using React and Tailwind CSS with smooth animations and clean UI.",
-    tech: ["React", "Tailwind", "Responsive"],
-    github: "https://github.com/Thirumalarao99",
-  },
-  {
-    icon: <FaLayerGroup />,
-    title: "Reusable Modal Components",
-    description:
-      "A reusable modal component library with customizable layouts and smooth animations.",
-    tech: ["React", "Tailwind", "UI Components"],
-    github: "https://github.com/Thirumalarao99",
+    details: ["React", "JavaScript", "REST API"],
+    art: "student-art",
+    visual: "STUDENT RECORDS",
   },
 ];
 
-const Projects = () => {
-  return (
-    <section
-      id="projects"
-      className="py-24 bg-gradient-to-b from-slate-50 via-white to-blue-50"
-    >
-      <div className="max-w-7xl mx-auto px-6">
-
-        {/* Heading */}
-
-        <div className="text-center mb-16">
-
-          <p className="uppercase tracking-[4px] text-blue-600 font-semibold">
-            My Work
-          </p>
-
-          <h2 className="text-4xl md:text-5xl font-bold mt-3 text-slate-900">
-            Featured <span className="text-blue-600">Projects</span>
-          </h2>
-
-          <p className="text-gray-500 mt-6 max-w-2xl mx-auto leading-8">
-            Here are some projects I've developed using React,
-            JavaScript and modern frontend technologies.
-          </p>
-
+const Projects = () => (
+  <section className="projects-section section-pad" id="projects">
+    <div className="section-wrap">
+      <div className="projects-heading-row">
+        <div className="section-heading">
+          <span className="section-kicker"><i /> SELECTED WORK</span>
+          <h2>Good ideas,<br /><span>made real.</span></h2>
         </div>
+        <a className="button button-outline" href="https://github.com/Thirumalarao99" target="_blank" rel="noopener noreferrer">
+          <FaGithub /> Visit GitHub <ArrowUpRight size={14} />
+        </a>
+      </div>
 
-        {/* Cards */}
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-
-          {projects.map((project, index) => (
-
-            <div
-              key={index}
-              className="group bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 p-8 border border-gray-100"
-            >
-
-              {/* Icon */}
-
-              <div className="w-20 h-20 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-4xl mb-8 group-hover:rotate-12 transition duration-500">
-
-                {project.icon}
-
+      <div className="projects-grid">
+        {projects.map((project, index) => (
+          <motion.article
+            className={`project-card${index === 0 ? " project-card-featured" : ""}`}
+            key={project.number}
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.16 }}
+            transition={{ duration: 0.48, delay: index * 0.08 }}
+          >
+            <div className={`project-art ${project.art}`}>
+              <div className="project-art-toolbar"><span>PROJECT / {project.number}</span><span>✳</span></div>
+              <div className="project-art-screen">
+                <div className="mock-sidebar">
+                  <span className="mock-logo">{project.icon}</span>
+                  <i /><i /><i /><i />
+                </div>
+                <div className="mock-workspace">
+                  <div className="mock-topline"><span>{project.visual}</span><i /><i /></div>
+                  {index === 0 ? (
+                    <>
+                      <h4>Project overview</h4>
+                      <div className="mock-metrics">
+                        <div><small>EXPECTED DURATION</small><b>PERT</b></div>
+                        <div><small>RISK REVIEW</small><b><BarChart3 /></b></div>
+                        <div><small>PROJECT PLAN</small><b>01—03</b></div>
+                      </div>
+                      <div className="mock-chart"><span /><span /><span /><span /><span /><span /><span /><span /></div>
+                      <div className="mock-chart-labels"><i /><i /><i /><i /></div>
+                    </>
+                  ) : index === 1 ? (
+                    <>
+                      <h4>A place for family</h4>
+                      <div className="mock-family-art"><span>i</span><span>a</span><span>✳</span></div>
+                      <div className="mock-message-lines"><i /><i /><i /></div>
+                    </>
+                  ) : (
+                    <>
+                      <h4>Student records</h4>
+                      <div className="mock-table-head"><i /><i /><i /></div>
+                      {[0, 1, 2, 3].map((row) => <div className="mock-table-row" key={row}><span /><i /><i /></div>)}
+                    </>
+                  )}
+                </div>
               </div>
-
-              {/* Title */}
-
-              <h3 className="text-2xl font-bold text-slate-900">
-
-                {project.title}
-
-              </h3>
-
-              {/* Description */}
-
-              <p className="text-gray-600 leading-7 mt-5">
-
-                {project.description}
-
-              </p>
-
-              {/* Tech */}
-
-              <div className="flex flex-wrap gap-3 mt-8">
-
-                {project.tech.map((item) => (
-
-                  <span
-                    key={item}
-                    className="px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-medium"
-                  >
-                    {item}
-                  </span>
-
-                ))}
-
-              </div>
-
-              {/* Buttons */}
-
-              <div className="flex gap-4 mt-10">
-
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-slate-900 text-white hover:bg-black transition"
-                >
-                  <FaGithub />
-                  GitHub
-                </a>
-
-                <button
-                  className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-blue-600 text-white hover:bg-blue-700 transition"
-                >
-                  View
-                  <FaArrowRight />
-                </button>
-
-              </div>
-
+              <span className="project-art-orb" />
+              <span className="project-art-caption">ILLUSTRATIVE PREVIEW · SCREENSHOT NOT PROVIDED</span>
             </div>
 
-          ))}
-
-        </div>
-
+            <div className="project-details">
+              <div className="project-title-row">
+                <div>
+                  <span className="project-category">{project.kind}</span>
+                  <h3>{project.title}</h3>
+                </div>
+                <span className="project-index">{project.number}</span>
+              </div>
+              <p>{project.description}</p>
+              <div className="project-tags">
+                {project.details.map((tag) => <span key={tag}>{tag}</span>)}
+              </div>
+              <div className="project-actions">
+                <a href={`mailto:uppalathirumala8977@gmail.com?subject=${encodeURIComponent(`Ask about ${project.title}`)}`}>
+                  Ask about this project <ArrowRight size={14} />
+                </a>
+              </div>
+            </div>
+          </motion.article>
+        ))}
       </div>
-    </section>
-  );
-};
+      <p className="project-assets-note">Individual project links and screenshots can be added when available.</p>
+    </div>
+  </section>
+);
 
 export default Projects;
