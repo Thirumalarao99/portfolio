@@ -56,9 +56,9 @@ const Contact = () => {
               Have an idea, an opportunity, or just want to connect? Send me a
               note and I’ll get back to you.
             </p>
-            <a className="contact-email" href="mailto:uppalathirumala8977@gmail.com">
+            <a className="contact-email" href="mailto:uppalathirumala30@gmail.com">
               <span><Mail size={17} /></span>
-              <span><small>EMAIL ME DIRECTLY</small>uppalathirumala8977@gmail.com</span>
+              <span><small>EMAIL ME DIRECTLY</small>uppalathirumala30@gmail.com</span>
               <ArrowUpRight size={15} />
             </a>
             <div className="contact-location"><MapPin size={14} /> Andhra Pradesh, India</div>

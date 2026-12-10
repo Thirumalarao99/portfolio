@@ -113,7 +113,7 @@ const Projects = () => (
                 {project.details.map((tag) => <span key={tag}>{tag}</span>)}
               </div>
               <div className="project-actions">
-                <a href={`mailto:uppalathirumala8977@gmail.com?subject=${encodeURIComponent(`Ask about ${project.title}`)}`}>
+                <a href={`mailto:uppalathirumala30@gmail.com?subject=${encodeURIComponent(`Ask about ${project.title}`)}`}>
                   Ask about this project <ArrowRight size={14} />
                 </a>
               </div>

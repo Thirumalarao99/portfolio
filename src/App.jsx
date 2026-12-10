@@ -1,33 +1,34 @@
-import "./App.css";
-import { MotionConfig } from "framer-motion";
-import About from "./components/About";
-import Contact from "./components/Contact.jsx";
-import Experience from "./components/Experience.jsx";
-import Footer from "./components/Footer.jsx";
-import HeroSection from "./components/HeroSection";
-import Navbar from "./components/Navbar";
-import Projects from "./components/Projects.jsx";
-import Resume from "./components/Resume.jsx";
-import Services from "./components/Services.jsx";
-import Skill from "./components/Skill.jsx";
+import AboutSection from "./components/simple/AboutSection";
+import ContactSection from "./components/simple/ContactSection";
+import Footer from "./components/simple/Footer";
+import HeroSection from "./components/simple/HeroSection";
+import JourneySection from "./components/simple/JourneySection";
+import Navbar from "./components/simple/Navbar";
+import ProjectsSection from "./components/simple/ProjectsSection";
+import ServicesSection from "./components/simple/ServicesSection";
+import SkillsSection from "./components/simple/SkillsSection";
 
 function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <a className="skip-link" href="#main-content">Skip to content</a>
+    <div className="min-h-screen overflow-clip">
+      <a
+        className="fixed left-[10px] top-[10px] z-[100] -translate-y-[160%] bg-portfolio-ink px-[14px] py-[9px] text-white focus:translate-y-0"
+        href="#main-content"
+      >
+        Skip to content
+      </a>
       <Navbar />
       <main id="main-content">
         <HeroSection />
-        <About />
-        <Skill />
-        <Projects />
-        <Experience />
-        <Services />
-        <Resume />
-        <Contact />
+        <AboutSection />
+        <SkillsSection />
+        <ProjectsSection />
+        <JourneySection />
+        <ServicesSection />
+        <ContactSection />
       </main>
       <Footer />
-    </MotionConfig>
+    </div>
   );
 }
 

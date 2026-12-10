@@ -60,7 +60,7 @@ const About = () => (
             <div><MapPin /><span><small>LOCATION</small>Andhra Pradesh, India</span></div>
             <div><GraduationCap /><span><small>EDUCATION</small>B.Com (Computers), 2023</span></div>
           </div>
-          <a className="text-link" href="mailto:uppalathirumala8977@gmail.com">Say hello <ArrowUpRight size={15} /></a>
+          <a className="text-link" href="mailto:uppalathirumala30@gmail.com">Say hello <ArrowUpRight size={15} /></a>
         </motion.div>
       </div>
 

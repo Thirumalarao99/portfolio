@@ -30,7 +30,7 @@ const Resume = () => (
           <a className="resume-github" href="https://github.com/Thirumalarao99" target="_blank" rel="noopener noreferrer">
             <FaGithub /> GitHub profile <ArrowUpRight size={14} />
           </a>
-          <div className="resume-contact"><span>EMAIL</span><a href="mailto:uppalathirumala8977@gmail.com">uppalathirumala8977@gmail.com</a></div>
+          <div className="resume-contact"><span>EMAIL</span><a href="mailto:uppalathirumala30@gmail.com">uppalathirumala30@gmail.com</a></div>
         </aside>
 
         <div className="resume-content">
