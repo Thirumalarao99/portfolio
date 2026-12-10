@@ -15,7 +15,7 @@ function App() {
         className="fixed left-[10px] top-[10px] z-[100] -translate-y-[160%] bg-portfolio-ink px-[14px] py-[9px] text-white focus:translate-y-0"
         href="#main-content"
       >
-        Skip to content
+        Skip content
       </a>
       <Navbar />
       <main id="main-content">
