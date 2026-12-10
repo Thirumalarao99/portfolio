@@ -1,5 +1,5 @@
 import { ArrowDownRight, ArrowUpRight, Code2 } from "lucide-react";
-import portrait from "../../assets/images/thiru2.png";
+import portrait from "../../assets/images/Thiru2.png";
 import { profile } from "../../data/portfolioData";
 
 function HeroSection() {
